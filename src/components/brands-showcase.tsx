@@ -56,20 +56,21 @@ const BRAND_CARD_IMAGE_POSITION_BY_SLUG: Partial<Record<Brand["slug"], string>> 
   "nella-june": "47% center",
 };
 
-const BRAND_LOGO_SCALE_BY_SLUG: Partial<Record<Brand["slug"], number>> = {
-  "american-jewel": 1.12,
-  "cape-point-co": 1.14,
-  "glitter-option": 1.1,
-  larili: 1.14,
-  "little-miss-zoe": 1.12,
-  "little-colette": 1.12,
-  "little-labels-the-brand": 1.12,
-  "little-paper-kids": 1.14,
-  mishmoccs: 1.12,
-  "southern-proper-blanks": 1.28,
-  "velvet-fawn": 1.14,
-  "weisinger-bamboo": 1.14,
-  "zsazsa-and-lolli": 1.14,
+// Keep a consistent 112px footer while giving round marks and fine lettering more height.
+const BRAND_LOGO_HEIGHT: Record<string, number> = {
+  "beyond-creations": 84,
+  "cape-point-co": 88,
+  "city-beautiful": 82,
+  "glitter-option": 88,
+  larili: 88,
+  "little-colette": 80,
+  "little-miss-zoe": 88,
+  "little-paper-kids": 84,
+  mishmoccs: 90,
+  "rumi-house": 88,
+  "velvet-fawn": 84,
+  "weisinger-bamboo": 86,
+  "zsazsa-and-lolli": 84,
 };
 
 const HERO_ROTATION_MS = 9000;
@@ -119,7 +120,6 @@ const heroContainedImagePositionFor = (brand: Brand) =>
 const usesContainedHeroImage = (brand: Brand) => Boolean(HERO_CONTAINED_IMAGE_POSITION_BY_SLUG[brand.slug]);
 const brandCardImagePositionFor = (brand: Brand) =>
   BRAND_CARD_IMAGE_POSITION_BY_SLUG[brand.slug] ?? "center center";
-const brandLogoScaleFor = (brand: Brand) => BRAND_LOGO_SCALE_BY_SLUG[brand.slug] ?? 1;
 const usesContainedProductImages = (brand: Brand, image?: string) =>
   brand.slug === "weisinger-bamboo" || Boolean(image?.match(/\/spb[345]\.webp$/));
 const clampBrandSwipeOffset = (offset: number, maxOffset: number) =>
@@ -965,12 +965,12 @@ export function BrandsShowcase({ brands }: BrandsShowcaseProps) {
 
                 <div className="border-t border-[var(--border-soft)] bg-[var(--surface)] px-5 py-4">
                   {hasLogo ? (
-                    <div className="flex h-20 w-full flex-col px-1 py-1">
+                    <div className="flex h-20 w-full items-center justify-center">
                       <div
                         className={
                           hasSisterLogo
-                            ? "grid min-h-0 flex-1 grid-cols-[minmax(0,0.8fr)_1px_minmax(0,1.35fr)] items-center gap-3"
-                            : "min-h-0 flex-1"
+                            ? "grid h-[78px] w-full grid-cols-[minmax(0,0.8fr)_1px_minmax(0,1.35fr)] items-center gap-3"
+                            : "flex w-full items-center justify-center"
                         }
                       >
                         <Image
@@ -981,10 +981,10 @@ export function BrandsShowcase({ brands }: BrandsShowcaseProps) {
                           className={`h-full w-full object-contain ${
                             hasSisterLogo ? "mix-blend-multiply" : ""
                           }`}
-                          style={{
-                            transform: hasSisterLogo
-                              ? undefined
-                              : `scale(${brandLogoScaleFor(brand)})`,
+                          unoptimized={brand.logoUrl!.endsWith(".svg")}
+                          style={hasSisterLogo ? undefined : {
+                            height: BRAND_LOGO_HEIGHT[brand.slug] ?? 72,
+                            maxWidth: 300,
                           }}
                           onError={() => hideLogo(brand.slug)}
                         />
