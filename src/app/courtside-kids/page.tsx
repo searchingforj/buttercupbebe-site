@@ -45,16 +45,31 @@ export default function ClubPage() {
 
       <section className={styles.collection} id="collection">
         <Looks />
+        <section id="embroidery" className={styles.features} aria-labelledby="features-heading">
+          <h2 id="features-heading">For your <em>pro shop</em></h2>
+          <ul>
+            {[
+              ["Custom club embroidery", "Add your club logo to select styles."],
+              ["Performance polos", "Moisture-wicking fabric with four-way stretch."],
+              ["Sun protection", "Select polos feature UPF 50 fabric."],
+              ["Coordinating sets", "Pair matching tanks and skorts for golf or tennis."],
+            ].map(([title, detail]) => (
+              <li key={title}>
+                <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none">
+                  <circle cx="12" cy="12" r="11" fill="currentColor" />
+                  <path d="m7 12 3.25 3.25L17 8.5" stroke="white" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+                <div><strong>{title}</strong>{detail}</div>
+              </li>
+            ))}
+          </ul>
+        </section>
         <div className={styles.invite}>
           <p>Want to see the full line? We’ll show you the styles, colors and sizes on a quick video call.</p>
           <Link className={styles.cta} href={BOOKING_URL}>Book a virtual meeting →</Link>
         </div>
       </section>
 
-      <aside id="embroidery" className={styles.note}>
-        <strong>Club embroidery</strong>
-        <span>Courtside Kids also offers custom club logo embroidery on select styles.</span>
-      </aside>
       <NearViewport className={styles.life}>
         {[
           ["editorial/junior-golfer-putting.webp", "Junior golfer lining up a putt"],
