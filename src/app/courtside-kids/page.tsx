@@ -91,20 +91,17 @@ export default function ClubPage() {
       </a>
 
       <section className={styles.clubMarks} aria-labelledby="club-marks-heading">
-        <p id="club-marks-heading" className={styles.label}>Carried by clubs and resorts</p>
+        <p id="club-marks-heading" className={styles.label}>Carried by clubs such as</p>
         <div className={styles.markRow}>
           {[
-            ["belle-haven", "Belle Haven Country Club"],
-            ["carmel", "Carmel Country Club"],
-            ["druid-hills", "Druid Hills Golf Club"],
-            ["kansas-city", "The Kansas City Country Club"],
+            ["kansas-city", "Kansas City Country Club"],
             ["northwood", "Northwood Club"],
             ["pebble-beach", "Pebble Beach"],
-            ["spouting-rock", "Spouting Rock Beach Association"],
-            ["wanderers", "The Wanderers Club"],
           ].map(([logo, name]) => (
             <span className={styles.clubMark} key={name} title={name}>
-              <Image src={`/brands/courtside-kids/clubs/logos/${logo}.png`} alt="" width={140} height={76} />
+              <span className={styles.markArt} data-club={logo}>
+                <Image src={`/brands/courtside-kids/clubs/logos/${logo}.png`} alt="" width={180} height={135} />
+              </span>
               <span>{name}</span>
             </span>
           ))}
