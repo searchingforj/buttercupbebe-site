@@ -43,6 +43,28 @@ export default function ClubPage() {
         <span className={styles.link}>Read the feature ↗</span>
       </a>
 
+      <section className={styles.clubMarks} aria-labelledby="club-marks-heading">
+        <p id="club-marks-heading" className={styles.label}>Carried by clubs and resorts</p>
+        <div className={styles.markRow}>
+          {[
+            ["PB", "Pebble Beach"],
+            ["BH", "Belhaven Country Club"],
+            ["CC", "Carmel Country Club"],
+            ["DH", "Druid Hills Golf Club"],
+            ["NC", "Northwood Club"],
+            ["SR", "Spouting Rock Beach Association"],
+            ["KC", "The Kansas City Country Club"],
+            ["WR", "The Wanderers Club"],
+            ["WC", "Wianno Club"],
+          ].map(([initials, name]) => (
+            <span className={styles.clubMark} key={name} title={name}>
+              <b aria-hidden="true">{initials}</b>
+              <span>{name}</span>
+            </span>
+          ))}
+        </div>
+      </section>
+
       <section className={styles.collection} id="collection">
         <Looks />
         <section id="embroidery" className={styles.features} aria-labelledby="features-heading">
@@ -50,9 +72,11 @@ export default function ClubPage() {
           <ul>
             {[
               ["Custom club embroidery", "Add your club logo to select styles."],
-              ["Performance polos", "Moisture-wicking fabric with four-way stretch."],
-              ["Sun protection", "Select polos feature UPF 50 fabric."],
+              ["Performance fabric + anti-odor", "Moisture-wicking, four-way stretch comfort for active days."],
+              ["UPF 50 sun protection", "Added coverage for time spent on the course."],
+              ["Wrinkle-resistant + easy care", "Machine-washable pieces that stay polished between wears."],
               ["Coordinating sets", "Pair matching tanks and skorts for golf or tennis."],
+              ["Course-to-clubhouse style", "Polished performance pieces with a country-club look."],
             ].map(([title, detail]) => (
               <li key={title}>
                 <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none">

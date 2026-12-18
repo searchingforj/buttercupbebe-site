@@ -17,6 +17,8 @@ const looks = [
   ["floral", "Court Dress", "Fall floral"],
   ["gingham", "Gingham Polo", "Navy"],
   ["blue", "Half-Zip", "Sky blue"],
+  ["navy-dress-pant", "Dress Pant", "Navy"],
+  ["khaki-dress-pant", "Dress Pant", "Khaki"],
 ];
 
 export function Looks() {
