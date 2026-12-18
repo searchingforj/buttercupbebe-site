@@ -55,7 +55,6 @@ export default function ClubPage() {
             ["spouting-rock", "Spouting Rock Beach Association"],
             ["kansas-city", "The Kansas City Country Club"],
             ["wanderers", "The Wanderers Club"],
-            ["wianno", "Wianno Club"],
           ].map(([logo, name]) => (
             <span className={styles.clubMark} key={name} title={name}>
               <Image src={`/brands/courtside-kids/clubs/logos/${logo}.png`} alt="" width={140} height={76} />
