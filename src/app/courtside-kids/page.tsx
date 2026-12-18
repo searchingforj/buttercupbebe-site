@@ -11,6 +11,29 @@ const base = "/brands/courtside-kids/clubs/";
 const inquiry = (topic: string) =>
   `mailto:${COURTSIDE_EMAIL}?subject=${encodeURIComponent("Courtside Kids | " + topic)}&body=${encodeURIComponent("Hi Buttercup Bebe,\n\nPlease send me " + topic + " for our club.\n\nClub name: \nTarget delivery month: \n")}`;
 
+function NorthwoodMark() {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 544 408" className={styles.northwood}>
+      <defs>
+        <filter id="northwood-paper" colorInterpolationFilters="sRGB">
+          {/* Fade the near-white paper to transparent while keeping the gold highlights. */}
+          <feColorMatrix values="1 0 0 0 0
+                                 0 1 0 0 0
+                                 0 0 1 0 0
+                                 -3 -3 -3 0 8.6" />
+          <feComposite in2="SourceGraphic" operator="in" />
+        </filter>
+        <clipPath id="northwood-shield">
+          <path d="M206 201H351V303Q351 345 306 345H250Q207 345 207 303Z" />
+        </clipPath>
+        <image id="northwood-source" href={base + "logos/northwood.png"} width="544" height="408" />
+      </defs>
+      <use href="#northwood-source" filter="url(#northwood-paper)" />
+      <use href="#northwood-source" clipPath="url(#northwood-shield)" />
+    </svg>
+  );
+}
+
 function FeatureIcon({ icon }: { icon: string }) {
   const paths: Record<string, ReactNode> = {
     needle: (
@@ -99,8 +122,10 @@ export default function ClubPage() {
             ["pebble-beach", "Pebble Beach"],
           ].map(([logo, name]) => (
             <span className={styles.clubMark} key={name} title={name}>
-              <span className={styles.markArt} data-club={logo}>
-                <Image src={`/brands/courtside-kids/clubs/logos/${logo}.png`} alt="" width={180} height={135} />
+              <span className={styles.markArt}>
+                {logo === "northwood" ? <NorthwoodMark /> : (
+                  <Image src={`/brands/courtside-kids/clubs/logos/${logo}.png`} alt="" width={180} height={135} />
+                )}
               </span>
               <span>{name}</span>
             </span>
