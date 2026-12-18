@@ -94,6 +94,7 @@ export function SiteHeader() {
   };
 
   useEffect(() => {
+    if (pathname === CLUB_LANDING_PATH && window.location.hash) return;
     if (pathname !== "/") {
       scrollToTop("auto");
       return;
@@ -115,53 +116,16 @@ export function SiteHeader() {
         data-site-header
         className="sticky top-0 z-40 border-b border-[#0b513f]/15 bg-[#fbfaf6]/94 backdrop-blur-md"
       >
-        <div className="mx-auto flex max-w-7xl items-center gap-3 px-4 py-3 sm:px-6 lg:px-10">
-          <Link
-            href="/"
-            aria-label="Visit the Buttercup Bebe showroom home page"
-            className="inline-flex shrink-0 items-center"
-          >
-            <Image
-              src="/brand/buttercup-bebe-logo.svg"
-              unoptimized
-              alt="Buttercup Bebe"
-              width={1180}
-              height={450}
-              priority
-              className="h-auto w-[130px] sm:w-[170px]"
-            />
+        <div className="mx-auto flex max-w-[1560px] items-center justify-between gap-3 px-4 py-4 sm:px-[5%]">
+          <Link href="/" aria-label="Buttercup Bebe showroom" className="flex items-center gap-5">
+            <Image src="/brand-logos/courtside-clear.png" alt="Courtside Kids" width={2170} height={725} priority className="h-auto w-[min(32vw,130px)] sm:w-40" />
+            <span className="hidden border-l border-[#174c39]/25 pl-5 text-xs text-[#355c50] md:block">Represented by Buttercup Bebe</span>
           </Link>
-
-          <div className="mx-auto hidden items-center gap-3 sm:flex">
-            <span className="text-[0.58rem] font-semibold uppercase tracking-[0.18em] text-[#45665d]">
-              Wholesale representatives for
-            </span>
-            <Image
-              src="/brand-logos/courtside-kids.png"
-              alt="Courtside Kids"
-              width={478}
-              height={158}
-              priority
-              className="h-auto w-[112px]"
-            />
-          </div>
-
-          <Link
-            href={BOOKING_URL}
-            className={buttonStyles({
-              variant: "club",
-              size: "sm",
-              className: "ml-auto shrink-0 normal-case",
-            })}
-          >
-            Talk to a rep
-          </Link>
-        </div>
-
-        <div className="border-t border-[#0b513f]/10 px-4 py-2 text-center sm:hidden">
-          <p className="text-[0.57rem] font-semibold uppercase tracking-[0.16em] text-[#45665d]">
-            Wholesale representatives for Courtside Kids
-          </p>
+          <nav aria-label="Club buyers" className="flex items-center gap-8 text-sm font-medium text-[#104636]">
+            <a className="hidden hover:underline lg:block" href="#collection">Browse styles</a>
+            <a className="hidden hover:underline lg:block" href="#golf-digest">Golf Digest</a>
+            <Link href={BOOKING_URL} className="shrink-0 bg-[#0b4233] px-3 py-3 text-[11px] font-semibold !text-white hover:bg-[#17694f] sm:px-5 sm:text-sm">Book a virtual meeting</Link>
+          </nav>
         </div>
       </header>
     );

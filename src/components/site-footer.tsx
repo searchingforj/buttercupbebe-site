@@ -26,10 +26,10 @@ export function SiteFooter() {
           <div>
             <div className="flex flex-wrap items-center gap-4">
               <Image
-                src="/brand-logos/courtside-kids.png"
+                src="/brand-logos/courtside-clear.png"
                 alt="Courtside Kids"
-                width={478}
-                height={158}
+                width={2170}
+                height={725}
                 className="h-auto w-[150px]"
               />
               <span className="h-8 w-px bg-[#0b513f]/20" aria-hidden="true" />
@@ -58,7 +58,7 @@ export function SiteFooter() {
               href={BOOKING_URL}
               className="text-sm text-[#4f625c] hover:text-[#0b513f]"
             >
-              Schedule a conversation
+              Book a virtual meeting
             </Link>
             <Link href="/" className="text-sm text-[#4f625c] hover:text-[#0b513f]">
               Visit the full Buttercup Bebe showroom

@@ -1,0 +1,77 @@
+.club {
+  --pine: #0b4233;
+  --cream: #faf8f0;
+  color: var(--pine);
+  background: var(--cream);
+  line-height: 1.7;
+}
+.club section, .press { scroll-margin-top: 84px; }
+.club :is(h1,h2,h3) {
+  font-family: var(--font-cormorant), Georgia, serif;
+  font-weight: 600;
+  letter-spacing: -.045em;
+  line-height: .98;
+  text-wrap: balance;
+}
+.club h1 { font-size: clamp(68px,7.6vw,122px); margin: 24px 0; }
+.club h2 { font-size: clamp(44px,5vw,80px); margin: 18px 0; }
+.club em { color: #18815a; font-family: Georgia,serif; font-weight: 400; font-size: .86em; }
+.label { text-transform: uppercase; font-size: 10px; font-weight: 700; letter-spacing: .18em; }
+.hero { display: grid; max-width: 1680px; margin: auto; grid-template-columns: 43% 57%; }
+.intro { padding: 5vw 3vw 5vw 5vw; align-self: center; }
+.intro > p:not(.label) { max-width: 440px; }
+.actions,.press { display: flex; align-items: center; flex-wrap: wrap; gap: 18px 26px; }
+.actions { margin-top: 30px; }
+.cta,.link { display:inline-block; font-size: 13px; font-weight: 600; }
+.club .cta { background: var(--pine); color:white; padding: 16px 22px; transition: background .2s; }
+.club .cta:hover { background:#17694f; }
+.link { border-bottom:1px solid currentColor; padding: 3px 0; }
+.link:hover,.press:hover .link { opacity:.75; }
+.pair { display:grid; grid-template-columns:1fr 1fr; gap: 3px; min-height:min(45vw,740px); }
+.pair img { width:100%; height:100%; object-fit:cover; min-height:0; }
+.pair img { aspect-ratio: 1; }
+.club .press { justify-content:center; padding: 25px 4%; background: var(--pine); color: white; gap:12px 24px; }
+.press strong { font: bold 38px/1 Georgia,serif; letter-spacing:-.075em; }
+.press span:nth-child(3) { border-left:1px solid #ffffff66; padding-left:24px; font:italic 19px/1.4 Georgia,serif; }
+.close { padding:clamp(56px,6vw,105px) 5%; text-align:center; }
+.close p { max-width:520px; margin:auto; }
+.close .actions { justify-content:center; }
+@media(max-width:899px) {
+  .hero { grid-template-columns:1fr; }
+  .pair { grid-row:1; height:min(61vw,460px); }
+  .intro { padding:36px 6%; }
+  .intro { text-align:center; }
+  .intro p { margin:auto; }
+  .club h1 { margin:15px 0; font-size:clamp(50px,13vw,78px); }
+  .actions { margin-top:22px; justify-content:center; }
+  .press span:nth-child(3) { width:100%; border:0; padding:0; text-align:center; font-size:16px; }
+  .press strong { font-size:32px; }
+}
+.note { display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:8px 20px; }
+.note { padding:22px 5%; text-align:center; font-size:14px; background:#e8efe6; }
+.note strong { font:600 27px var(--font-cormorant),serif; }
+.life { display:grid; grid-template-columns:repeat(4,1fr); gap:3px; max-width:1800px; margin:auto; }
+.life img { width:100%; aspect-ratio:4/5; object-fit:cover; }
+@media(max-width:650px) {
+  .life { display:grid; grid-template-columns:repeat(2,1fr); }
+}
+.collection { background:white; padding:clamp(24px,3vw,44px) 0; }
+.preview,.invite { display:flex; align-items:center; justify-content:space-between; gap:14px; margin:auto; width:90%; max-width:1480px; }
+.preview h2 { margin:0; font-size:clamp(32px,3.6vw,54px); }
+.controls { display:flex; gap:6px; }
+.controls button { width:40px; height:40px; border:1px solid #c5d7cf; border-radius:50%; cursor:pointer; display:grid; place-items:center; }
+.controls button:hover { background:#e8efe6; }
+.rail { display:flex; overflow-x:auto; scrollbar-width:none; margin:20px 0; padding-left:5%; scroll-behavior:auto; }
+.rail::-webkit-scrollbar { display:none; }
+.rail figure { flex:none; width:clamp(158px,16vw,230px); padding-right:12px; }
+.rail img { width:100%; height:auto; background:#f3f2ee; }
+.rail figcaption { font-size:13px; font-weight:600; margin-top:8px; line-height:1.4; }
+.rail small { display:block; font-size:12px; font-weight:400; color:#52675f; }
+.invite { font-size:14px; justify-content:center; gap:20px; }
+.invite a { flex:none; }
+@media(max-width:720px) {
+  .invite { flex-direction:column; text-align:center; gap:12px; }
+  .preview h2 { font-size:30px; }
+  .controls { gap:3px; }
+  .controls button { width:36px; height:36px; }
+}
