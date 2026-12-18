@@ -14,11 +14,11 @@ const looks = [
   ["stripe", "QB Stripe Polo", "Sky blue & palm green"],
   ["pink", "Long Sleeve Club Dress", "Dusty pink"],
   ["blade", "Power Play Blade Shirt", "Kelly green"],
+  ["navy-dress-pant", "Dress Pant", "Navy"],
   ["floral", "Court Dress", "Fall floral"],
   ["gingham", "Gingham Polo", "Navy"],
-  ["blue", "Half-Zip", "Sky blue"],
-  ["navy-dress-pant", "Dress Pant", "Navy"],
   ["khaki-dress-pant", "Dress Pant", "Khaki"],
+  ["blue", "Half-Zip", "Sky blue"],
 ];
 
 export function Looks() {

@@ -48,7 +48,7 @@ export default function ClubPage() {
         <div className={styles.markRow}>
           {[
             ["PB", "Pebble Beach"],
-            ["BH", "Belhaven Country Club"],
+            ["BH", "Belle Haven Country Club"],
             ["CC", "Carmel Country Club"],
             ["DH", "Druid Hills Golf Club"],
             ["NC", "Northwood Club"],

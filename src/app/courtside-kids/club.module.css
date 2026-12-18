@@ -68,7 +68,7 @@
 .features em { display: block; }
 .features ul {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 24px 32px;
   border-left: 1px solid #bed1c4;
   padding-left: clamp(24px, 3vw, 48px);
@@ -80,6 +80,7 @@
   .features { grid-template-columns: 1fr; gap: 22px; }
   .features em { display: inline; }
   .features ul { border: 0; padding: 0; }
+  .features ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 680px) {
   .features { padding: 24px 20px; margin: 22px auto; }
