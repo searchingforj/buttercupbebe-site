@@ -6,6 +6,7 @@ export const GOOGLE_BOOKING_URL =
 export const COURTSIDE_WHOLESALE_URL = "https://courtsidekids.com/account";
 
 export const CONTACT_EMAIL = "wholesale@buttercupbebe.net";
+export const COURTSIDE_EMAIL = "madi@buttercupbebe.net";
 
 export const CONTACT_PHONES = {
   madi: "(417) 629-7228",

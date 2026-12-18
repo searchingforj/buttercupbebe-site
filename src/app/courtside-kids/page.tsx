@@ -2,14 +2,14 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { BOOKING_URL, CONTACT_EMAIL } from "@/lib/constants";
+import { BOOKING_URL, COURTSIDE_EMAIL } from "@/lib/constants";
 import { NearViewport } from "@/components/near-viewport";
 import { Looks } from "./looks";
 import styles from "./club.module.css";
 
 const base = "/brands/courtside-kids/clubs/";
 const inquiry = (topic: string) =>
-  `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("Courtside Kids | " + topic)}&body=${encodeURIComponent("Hi Buttercup Bebe,\n\nPlease send me " + topic + " for our club.\n\nClub name: \nTarget delivery month: \n")}`;
+  `mailto:${COURTSIDE_EMAIL}?subject=${encodeURIComponent("Courtside Kids | " + topic)}&body=${encodeURIComponent("Hi Buttercup Bebe,\n\nPlease send me " + topic + " for our club.\n\nClub name: \nTarget delivery month: \n")}`;
 
 function FeatureIcon({ icon }: { icon: string }) {
   const paths: Record<string, ReactNode> = {
@@ -151,7 +151,7 @@ export default function ClubPage() {
         <p>Tell us a little about your junior program and we’ll show you pieces that might work for your shop. No prep needed.</p>
         <div className={styles.actions}>
           <Link className={styles.cta} href={BOOKING_URL}>Book a virtual meeting →</Link>
-          <a className={styles.link} href={inquiry("more information about Courtside Kids")}>{CONTACT_EMAIL}</a>
+          <a className={styles.link} href={inquiry("more information about Courtside Kids")}>{COURTSIDE_EMAIL}</a>
         </div>
       </section>
     </article>

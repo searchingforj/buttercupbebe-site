@@ -9,6 +9,7 @@ import { buttonStyles } from "@/components/ui/button";
 import {
   BOOKING_URL,
   CONTACT_EMAIL,
+  COURTSIDE_EMAIL,
   CONTACT_PHONE_LINKS,
   CONTACT_PHONES,
   SHOWROOM_LOCATIONS,
@@ -49,10 +50,10 @@ export function SiteFooter() {
 
           <div className="flex flex-col items-start gap-3 md:items-end">
             <a
-              href={`mailto:${CONTACT_EMAIL}?subject=Courtside%20Kids%20wholesale%20inquiry`}
+              href={`mailto:${COURTSIDE_EMAIL}?subject=Courtside%20Kids%20wholesale%20inquiry`}
               className="text-sm font-semibold text-[#0b513f] underline decoration-[#0b513f]/25 underline-offset-4 hover:decoration-[#0b513f]"
             >
-              {CONTACT_EMAIL}
+              {COURTSIDE_EMAIL}
             </a>
             <Link
               href={BOOKING_URL}
