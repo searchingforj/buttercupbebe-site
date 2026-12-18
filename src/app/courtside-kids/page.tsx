@@ -13,14 +13,49 @@ const inquiry = (topic: string) =>
 
 function FeatureIcon({ icon }: { icon: string }) {
   const paths: Record<string, ReactNode> = {
-    needle: <><path d="M6 18 18 6" /><path d="m8 16 2 2M14 8l2 2" /><circle cx="17.5" cy="6.5" r="2" /></>,
-    performance: <><path d="M4 14c2.2 0 2.2-4 4.5-4s2.2 4 4.5 4 2.2-4 4.5-4" /><path d="M5 19h14" /></>,
-    sun: <><circle cx="12" cy="12" r="3.5" /><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1" /></>,
-    care: <><path d="M12 20s-7-4.3-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.7-7 10-7 10Z" /><path d="M9 12h6" /></>,
-    sets: <><path d="M5 7h14M5 12h14M5 17h14" /><path d="m8 4-3 3 3 3M16 14l3 3-3 3" /></>,
-    clubhouse: <><path d="m4 11 8-7 8 7" /><path d="M6 10v9h12v-9M10 19v-5h4v5" /></>,
+    needle: (
+      <>
+        <path d="M5 35 30 5c5-6 11 0 5 5Z" />
+        <path d="m30 10 2-2M31 9C18-3 7 5 9 13c1 5 6 6 8 12 4 13 16 11 20 5" />
+      </>
+    ),
+    performance: (
+      <>
+        <path d="M14 4C11 10 3 18 3 24a11 11 0 0 0 21 5M20 13l-6-9M8 24q0 5 5 6" />
+        <path d="M17 18h15a4 4 0 1 0-4-4M14 23h20a3 3 0 1 1-3 3" />
+      </>
+    ),
+    sun: (
+      <>
+        <circle cx="20" cy="20" r="9" />
+        <path d="M20 2v5m0 26v5M2 20h5m26 0h5M7 7l4 4m18 18 4 4M7 33l4-4m18-18 4-4" />
+      </>
+    ),
+    care: (
+      <>
+        <path d="m3 11 5 23h24l5-23M5 18q4-4 8 0t8 0 8 0q3 3 7-1" />
+        <path d="M20 3q0 6 6 6-6 0-6 6 0-6-6-6 6 0 6-6Z" />
+      </>
+    ),
+    sets: (
+      <>
+        <path d="M6 4h4a4 5 0 0 0 8 0h4q-1 8 3 10l-2 6h-8l-2 9H3l2-15q4-2 1-10Z" />
+        <path d="M15 20h18l5 16H11Zm-1 4h20m-13 0-2 12m8-12 2 12" />
+      </>
+    ),
+    clubhouse: (
+      <>
+        <path d="M14 4h12l7 3 5 10-7 3-2-4v20H11V16l-2 4-7-3L7 7Z" />
+        <path d="m14 4 6 7-5 4-3-10m14-1-6 7 5 4 3-10m-8 6v10m-9 11h18" />
+      </>
+    ),
   };
-  return <span className={styles.featureIcon}><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">{paths[icon]}</svg></span>;
+  return (
+    <svg className={styles.featureIcon} aria-hidden="true" viewBox="0 0 40 40" fill="none"
+      stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      {paths[icon]}
+    </svg>
+  );
 }
 
 export const metadata: Metadata = {
