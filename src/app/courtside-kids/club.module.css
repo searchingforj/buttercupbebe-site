@@ -51,8 +51,11 @@
 .note { padding:22px 5%; text-align:center; font-size:14px; background:#e8efe6; }
 .note strong { font:600 27px var(--font-cormorant),serif; }
 .life { display:grid; grid-template-columns:repeat(4,1fr); gap:3px; max-width:1800px; margin:auto; }
+.life noscript { display:contents; }
+.life:has(noscript) { aspect-ratio:16/5; }
 .life img { width:100%; aspect-ratio:4/5; object-fit:cover; }
 @media(max-width:650px) {
+  .life:has(noscript) { aspect-ratio:4/5; }
   .life { display:grid; grid-template-columns:repeat(2,1fr); }
 }
 .collection { background:white; padding:clamp(24px,3vw,44px) 0; }

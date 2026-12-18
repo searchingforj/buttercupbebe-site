@@ -16,6 +16,9 @@ const contentSecurityPolicy = [
 const nextConfig: NextConfig = {
   devIndicators: false,
   images: {
+    // Match the WebP variants produced by scripts/generate-images.mjs.
+    deviceSizes: [480, 800, 1200, 1600],
+    imageSizes: [160, 320],
     loader: "custom",
     loaderFile: "./src/lib/image-loader.ts",
     qualities: [75, 92],

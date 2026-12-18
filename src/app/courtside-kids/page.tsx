@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { BOOKING_URL, CONTACT_EMAIL } from "@/lib/constants";
+import { NearViewport } from "@/components/near-viewport";
 import { Looks } from "./looks";
 import styles from "./club.module.css";
 
@@ -30,8 +31,8 @@ export default function ClubPage() {
           </div>
         </div>
         <div className={styles.pair}>
-          <Image priority src={base+"editorial/junior-golfer-with-bag.webp"} alt="Junior golfer in a striped polo with his green golf bag" width={1168} height={1436} sizes="(min-width: 900px) 30vw, 50vw" />
-          <Image priority src={base+"editorial/hero-golf-girl.webp"} alt="Young golfer in the Kelly green stripe set and a white cap" width={1170} height={1541} sizes="(min-width: 900px) 30vw, 50vw" />
+          <Image priority fetchPriority="high" src={base+"editorial/junior-golfer-with-bag.webp"} alt="Junior golfer in a striped polo with his green golf bag" width={1168} height={1436} sizes="(min-width: 900px) min(37vw, 610px), 50vw" />
+          <Image priority fetchPriority="high" src={base+"editorial/hero-golf-girl.webp"} alt="Young golfer in the Kelly green stripe set and a white cap" width={1170} height={1541} sizes="(min-width: 900px) min(37vw, 610px), 50vw" />
         </div>
       </section>
 
@@ -54,7 +55,7 @@ export default function ClubPage() {
         <strong>Club embroidery</strong>
         <span>Courtside Kids also offers custom club logo embroidery on select styles.</span>
       </aside>
-      <div className={styles.life}>
+      <NearViewport className={styles.life}>
         {[
           ["editorial/junior-golfer-putting.webp", "Junior golfer lining up a putt"],
           ["collection/golf-bag.jpg", "Girl in a yellow dress beside a pink golf bag filled with flowers"],
@@ -63,7 +64,7 @@ export default function ClubPage() {
         ].map(([file, alt]) => (
           <Image key={file} src={base+file} alt={alt} width={1100} height={1375} sizes="(max-width: 650px) 50vw, 25vw" />
         ))}
-      </div>
+      </NearViewport>
 
       <section className={styles.close}>
         <p className={styles.label}>Buttercup Bebe Showroom</p>

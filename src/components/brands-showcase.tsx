@@ -5,6 +5,7 @@ import Link from "next/link";
 import type { TouchEvent } from "react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
+import { NearViewport } from "@/components/near-viewport";
 import { buttonStyles } from "@/components/ui/button";
 import type { Brand } from "@/data/brands";
 import { BOOKING_URL } from "@/lib/constants";
@@ -204,6 +205,7 @@ export function BrandsShowcase({ brands }: BrandsShowcaseProps) {
   const [imageRetry, setImageRetry] = useState(0);
   const [isMobileGalleryLayout, setIsMobileGalleryLayout] = useState(false);
   const [activeSlideIndex, setActiveSlideIndex] = useState(0);
+  const [mountedSlides, setMountedSlides] = useState(() => new Set([0]));
   const [heroRotationResetKey, setHeroRotationResetKey] = useState(0);
   const [isMobileHeroLayout, setIsMobileHeroLayout] = useState(false);
   const [hiddenLogoSlugs, setHiddenLogoSlugs] = useState<Record<string, true>>({});
@@ -641,11 +643,20 @@ export function BrandsShowcase({ brands }: BrandsShowcaseProps) {
       return;
     }
 
+    // Keep earlier slides for crossfades and stage just the next photo.
+    const stage = window.setTimeout(() => {
+      if (!canPrefetchImages()) return;
+      const next = (activeSlideIndex + 1) % featuredBrands.length;
+      setMountedSlides(current => current.has(next) ? current : new Set(current).add(next));
+    }, 3500);
     const rotation = window.setTimeout(() => {
       setActiveSlideIndex((currentIndex) => (currentIndex + 1) % featuredBrands.length);
     }, isMobileHeroLayout ? MOBILE_HERO_ROTATION_MS : HERO_ROTATION_MS);
 
-    return () => window.clearTimeout(rotation);
+    return () => {
+      window.clearTimeout(stage);
+      window.clearTimeout(rotation);
+    };
   }, [activeSlideIndex, featuredBrands.length, heroRotationResetKey, isMobileHeroLayout, heroPaused, prefersReducedMotion, isModalOpen]);
 
   useEffect(() => {
@@ -744,6 +755,9 @@ export function BrandsShowcase({ brands }: BrandsShowcaseProps) {
         <div className="relative min-h-[500px] sm:min-h-[610px] lg:min-h-[680px]">
           {featuredBrands.map((brand, index) => {
             const isActive = activeSlideIndex === index;
+            if (!isActive && !mountedSlides.has(index)) return null;
+            // The wide opening photo covers a hero at least 500px tall.
+            const heroSizes = index === 0 ? "(max-width: 639px) 750px, (max-width: 915px) 915px, 100vw" : "100vw";
             const heroImage = isMobileHeroLayout ? mobileHeroImageFor(brand) : heroImageFor(brand);
             const heroImagePosition = isMobileHeroLayout
               ? mobileHeroImagePositionFor(brand)
@@ -768,7 +782,7 @@ export function BrandsShowcase({ brands }: BrandsShowcaseProps) {
                       quality={92}
                       decoding="async"
                       className="scale-110 object-cover opacity-55 blur-2xl"
-                      sizes="100vw"
+                      sizes={heroSizes}
                       style={{ objectPosition: heroImagePosition }}
                     />
                     <div className="absolute inset-0 bg-[rgba(18,16,14,0.18)]" />
@@ -779,13 +793,15 @@ export function BrandsShowcase({ brands }: BrandsShowcaseProps) {
                   alt={`${brand.name} featured collection`}
                   fill
                   priority={index === 0}
-                  loading={index === 0 || isActive ? "eager" : "lazy"}
+                  loading="eager"
+                  fetchPriority={isActive ? "high" : "low"}
+                  onLoad={() => setMountedSlides(current => current.has(index) ? current : new Set(current).add(index))}
                   quality={92}
                   decoding="async"
                   className={`transition-transform duration-[9000ms] ease-out ${
                     usesContainedImage ? "object-contain" : "object-cover"
                   } ${isActive ? "scale-[1.018]" : "scale-100"}`}
-                  sizes="100vw"
+                  sizes={heroSizes}
                   style={{
                     objectPosition: usesContainedImage
                       ? heroContainedImagePositionFor(brand)
@@ -948,9 +964,11 @@ export function BrandsShowcase({ brands }: BrandsShowcaseProps) {
                 aria-label={`Open details for ${brand.name}`}
                 aria-haspopup="dialog"
               >
-                <div className={`relative aspect-[5/6] overflow-hidden ${usesContainedProductImages(brand, brand.images[0]) ? "bg-white" : "bg-[var(--surface-strong)]"}`}>
+                <NearViewport className={`relative aspect-[5/6] overflow-hidden ${usesContainedProductImages(brand, brand.images[0]) ? "bg-white" : "bg-[var(--surface-strong)]"}`}>
                   <Image
                     src={brand.images[0]}
+                    loading="eager"
+                    fetchPriority="low"
                     alt={`${brand.name} collection preview`}
                     placeholder={imageDetails(brand.images[0]) ? "blur" : "empty"}
                     blurDataURL={imageDetails(brand.images[0])?.blur}
@@ -961,7 +979,7 @@ export function BrandsShowcase({ brands }: BrandsShowcaseProps) {
                     style={{ objectPosition: brandCardImagePositionFor(brand) }}
                   />
                   <div className="pointer-events-none absolute inset-0 bg-[rgba(28,24,20,0.13)] opacity-0 transition duration-300 group-hover:opacity-100" />
-                </div>
+                </NearViewport>
 
                 <div className="border-t border-[var(--border-soft)] bg-[var(--surface)] px-5 py-4">
                   {hasLogo ? (

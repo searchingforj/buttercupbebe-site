@@ -118,7 +118,7 @@ export function SiteHeader() {
       >
         <div className="mx-auto flex max-w-[1560px] items-center justify-between gap-3 px-4 py-4 sm:px-[5%]">
           <Link href="/" aria-label="Buttercup Bebe showroom" className="flex items-center gap-5">
-            <Image src="/brand-logos/courtside-clear.png" alt="Courtside Kids" width={2170} height={725} priority className="h-auto w-[min(32vw,130px)] sm:w-40" />
+            <Image src="/brand-logos/courtside-clear.png" alt="Courtside Kids" width={2170} height={725} sizes="(max-width: 639px) 130px, 160px" priority className="h-auto w-[min(32vw,130px)] sm:w-40" />
             <span className="hidden border-l border-[#174c39]/25 pl-5 text-xs text-[#355c50] md:block">Represented by Buttercup Bebe</span>
           </Link>
           <nav aria-label="Club buyers" className="flex items-center gap-8 text-sm font-medium text-[#104636]">

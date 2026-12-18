@@ -89,7 +89,7 @@ export function Looks() {
         onWheel={event => { if (event.deltaX) setPaused(true); }}>
         {[...looks, ...looks].map(([id, name, color], index) => (
           <figure key={index} aria-hidden={index >= looks.length}>
-            <Image src={`/brands/courtside-kids/clubs/${id === "skort" ? "girls-golf-look" : "collection/" + id}.jpg`}
+            <Image fetchPriority="low" src={`/brands/courtside-kids/clubs/${id === "skort" ? "girls-golf-look" : "collection/" + id}.jpg`}
               width={1024} height={1536} sizes="(max-width: 990px) 158px, 230px" alt="" />
             <figcaption>{name}<small>{color}</small></figcaption>
           </figure>
