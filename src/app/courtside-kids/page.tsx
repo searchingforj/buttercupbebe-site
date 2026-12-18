@@ -127,7 +127,7 @@ export default function ClubPage() {
                   <Image src={`/brands/courtside-kids/clubs/logos/${logo}.png`} alt="" width={180} height={135} />
                 )}
               </span>
-              <span>{name}</span>
+              <span>{logo === "kansas-city" ? "Kansas City CC" : name}</span>
             </span>
           ))}
         </div>
