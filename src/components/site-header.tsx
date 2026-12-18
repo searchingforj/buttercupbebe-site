@@ -123,7 +123,6 @@ export function SiteHeader() {
           </Link>
           <nav aria-label="Club buyers" className="flex items-center gap-8 text-sm font-medium text-[#104636]">
             <a className="hidden hover:underline lg:block" href="#collection">Browse styles</a>
-            <a className="hidden hover:underline lg:block" href="#golf-digest">Golf Digest</a>
             <Link href={BOOKING_URL} className="shrink-0 bg-[#0b4233] px-3 py-3 text-[11px] font-semibold !text-white hover:bg-[#17694f] sm:px-5 sm:text-sm">Book a virtual meeting</Link>
           </nav>
         </div>
