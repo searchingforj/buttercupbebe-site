@@ -94,7 +94,7 @@ export default function ClubPage() {
         <div className={styles.intro}>
           <p className={styles.label}>Courtside Kids &nbsp; / &nbsp; Club wholesale</p>
           <h1>Junior golf,<br /><em>club style.</em></h1>
-          <p>Looking for junior styles for your golf or country club? Join us for a quick video call to see the fabrics, compare fits and ask about wholesale pricing.</p>
+          <p>Looking for junior apparel for your golf or country club? Join us for a quick video call to see the fabrics, compare fits and ask about wholesale pricing.</p>
           <div className={styles.actions}>
             <Link className={styles.cta} href={BOOKING_URL}>Book a virtual meeting →</Link>
             <a className={styles.link} href="#collection">Browse styles ↓</a>
