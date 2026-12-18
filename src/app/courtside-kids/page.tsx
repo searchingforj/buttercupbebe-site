@@ -47,18 +47,18 @@ export default function ClubPage() {
         <p id="club-marks-heading" className={styles.label}>Carried by clubs and resorts</p>
         <div className={styles.markRow}>
           {[
-            ["PB", "Pebble Beach"],
-            ["BH", "Belle Haven Country Club"],
-            ["CC", "Carmel Country Club"],
-            ["DH", "Druid Hills Golf Club"],
-            ["NC", "Northwood Club"],
-            ["SR", "Spouting Rock Beach Association"],
-            ["KC", "The Kansas City Country Club"],
-            ["WR", "The Wanderers Club"],
-            ["WC", "Wianno Club"],
-          ].map(([initials, name]) => (
+            ["pebble-beach", "Pebble Beach"],
+            ["belle-haven", "Belle Haven Country Club"],
+            ["carmel", "Carmel Country Club"],
+            ["druid-hills", "Druid Hills Golf Club"],
+            ["northwood", "Northwood Club"],
+            ["spouting-rock", "Spouting Rock Beach Association"],
+            ["kansas-city", "The Kansas City Country Club"],
+            ["wanderers", "The Wanderers Club"],
+            ["wianno", "Wianno Club"],
+          ].map(([logo, name]) => (
             <span className={styles.clubMark} key={name} title={name}>
-              <b aria-hidden="true">{initials}</b>
+              <Image src={`/brands/courtside-kids/clubs/logos/${logo}.png`} alt="" width={140} height={76} />
               <span>{name}</span>
             </span>
           ))}

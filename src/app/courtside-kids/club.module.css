@@ -35,10 +35,10 @@
 .press span:nth-child(3) { border-left:1px solid #ffffff66; padding-left:24px; font:italic 19px/1.4 Georgia,serif; }
 .clubMarks { padding: 34px 5% 30px; text-align: center; background: #f4f5ef; border-bottom: 1px solid #dce4db; }
 .clubMarks > p { margin: 0 0 20px; color: #587066; }
-.markRow { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 18px 30px; max-width: 1380px; margin: auto; }
-.clubMark { display: inline-flex; align-items: center; gap: 9px; color: #25483d; }
-.clubMark b { display: grid; place-items: center; width: 30px; height: 30px; border: 1px solid #98b8a7; border-radius: 50%; font: 600 10px/1 var(--font-inter), sans-serif; letter-spacing: .05em; }
-.clubMark span { font: 600 12px/1.1 var(--font-inter), sans-serif; letter-spacing: .02em; white-space: nowrap; }
+.markRow { display: flex; align-items: start; justify-content: center; flex-wrap: wrap; gap: 22px 28px; max-width: 1380px; margin: auto; }
+.clubMark { display: inline-flex; width: 138px; min-height: 96px; flex-direction: column; align-items: center; justify-content: start; gap: 7px; color: #25483d; text-align: center; }
+.clubMark img { width: 138px; height: 62px; object-fit: contain; mix-blend-mode: multiply; }
+.clubMark span { font: 600 10px/1.2 var(--font-inter), sans-serif; letter-spacing: .02em; }
 .close { padding:clamp(56px,6vw,105px) 5%; text-align:center; }
 .close p { max-width:520px; margin:auto; }
 .close .actions { justify-content:center; }
