@@ -6,7 +6,6 @@ import { NearViewport } from "@/components/near-viewport";
 import { Looks } from "./looks";
 import styles from "./club.module.css";
 
-const press = "https://www.golfdigest.com/story/toddler-little-kid-golf-gear";
 const base = "/brands/courtside-kids/clubs/";
 const inquiry = (topic: string) =>
   `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("Courtside Kids | " + topic)}&body=${encodeURIComponent("Hi Buttercup Bebe,\n\nPlease send me " + topic + " for our club.\n\nClub name: \nTarget delivery month: \n")}`;
@@ -36,24 +35,23 @@ export default function ClubPage() {
         </div>
       </section>
 
-      <a className={styles.press} id="golf-digest" href={press} target="_blank" rel="noopener noreferrer">
+      <div className={styles.press} id="golf-digest">
         <span className={styles.label}>Featured in</span>
         <strong>Golf Digest</strong>
-        <span>One of “7 great products for youth golfers”</span>
-        <span className={styles.link}>Read the feature ↗</span>
-      </a>
+        <span>“The Courtside Kids gear is not only cute, but it’s very functional. These are high-quality pieces that your kids can wear again and again.”</span>
+      </div>
 
       <section className={styles.clubMarks} aria-labelledby="club-marks-heading">
         <p id="club-marks-heading" className={styles.label}>Carried by clubs and resorts</p>
         <div className={styles.markRow}>
           {[
-            ["pebble-beach", "Pebble Beach"],
             ["belle-haven", "Belle Haven Country Club"],
             ["carmel", "Carmel Country Club"],
             ["druid-hills", "Druid Hills Golf Club"],
-            ["northwood", "Northwood Club"],
-            ["spouting-rock", "Spouting Rock Beach Association"],
             ["kansas-city", "The Kansas City Country Club"],
+            ["northwood", "Northwood Club"],
+            ["pebble-beach", "Pebble Beach"],
+            ["spouting-rock", "Spouting Rock Beach Association"],
             ["wanderers", "The Wanderers Club"],
           ].map(([logo, name]) => (
             <span className={styles.clubMark} key={name} title={name}>
