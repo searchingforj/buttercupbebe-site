@@ -68,7 +68,7 @@ const BRAND_LOGO_HEIGHT: Record<string, number> = {
   "little-miss-zoe": 88,
   "little-paper-kids": 84,
   mishmoccs: 90,
-  "rumi-house": 88,
+  "rumi-house": 100,
   "velvet-fawn": 84,
   "weisinger-bamboo": 86,
   "zsazsa-and-lolli": 84,
