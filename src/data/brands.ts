@@ -115,9 +115,11 @@ export const brands: Brand[] = [
     orderUrl: "https://app.next.nuorder.com/brand/67d05dde523d4e95d4e013d4",
     logoUrl: logoFor("courtside-kids"),
     images: [
+      "/brands/courtside-kids/3.webp",
       ...websiteCardImagesFor("courtside-kids", 2),
       "/brands/courtside-kids/navy-set.webp",
-      ...imagesFor("courtside-kids"),
+      "/brands/courtside-kids/1.webp",
+      "/brands/courtside-kids/2.webp",
     ],
     featured: true,
   },
