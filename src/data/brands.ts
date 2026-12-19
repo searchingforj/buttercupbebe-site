@@ -51,7 +51,8 @@ export const brands: Brand[] = [
     logoUrl: logoFor("peachie-prep"),
     images: [
       "/brands/peachie-prep/pink-tennis-lifestyle.webp",
-      "/brands/peachie-prep/floral-athletic-lifestyle.webp",
+      "/brands/peachie-prep/floral-athletic-portrait.webp",
+      "/brands/peachie-prep/pink-gingham.webp",
       "/brands/peachie-prep/gingham-gameday-lifestyle.webp",
     ],
   },
@@ -99,7 +100,8 @@ export const brands: Brand[] = [
     images: [
       "/brands/three-little-ducks/beach-lifestyle.webp",
       "/brands/three-little-ducks/sibling-lifestyle.webp",
-      "/brands/three-little-ducks/petal-hill-farm-crewneck.webp",
+      "/brands/three-little-ducks/floral-bubble.webp",
+      "/brands/three-little-ducks/duck-print-bubble.webp",
       "/brands/three-little-ducks/pawty-pups-play-dress.webp",
       "/brands/three-little-ducks/pawty-pups-lounge-set.webp",
     ],
@@ -114,6 +116,7 @@ export const brands: Brand[] = [
     logoUrl: logoFor("courtside-kids"),
     images: [
       ...websiteCardImagesFor("courtside-kids", 2),
+      "/brands/courtside-kids/navy-set.webp",
       ...imagesFor("courtside-kids"),
     ],
     featured: true,
@@ -146,6 +149,8 @@ export const brands: Brand[] = [
     logoUrl: logoFor("yo-baby"),
     images: [
       ...websiteCardImagesFor("yo-baby", 2),
+      "/brands/yo-baby/denim-look.webp",
+      "/brands/yo-baby/blue-shirt.webp",
       ...imagesFor("yo-baby"),
     ],
     featured: true,
@@ -160,6 +165,7 @@ export const brands: Brand[] = [
     logoUrl: logoFor("velvet-fawn"),
     images: [
       ...websiteCardImagesFor("velvet-fawn", 2),
+      "/brands/velvet-fawn/camo-pullover.webp",
       ...imagesFor("velvet-fawn"),
     ],
     featured: true,
@@ -201,6 +207,7 @@ export const brands: Brand[] = [
     logoUrl: logoFor("little-miss-zoe"),
     images: [
       ...websiteCardImagesFor("little-miss-zoe", 2),
+      "/brands/little-miss-zoe/bracelet-set.webp",
       "/brands/little-miss-zoe/1.webp",
       "/brands/little-miss-zoe/2.webp",
     ],
@@ -214,7 +221,10 @@ export const brands: Brand[] = [
     orderUrl: "https://www.brandboom.com/ToastandJamsLLTB/a/20A9393FFA5",
     logoUrl: logoFor("little-labels-the-brand"),
     sisterLogoUrl: logoFor("toast-and-jams"),
-    images: imagesFor("little-labels-the-brand"),
+    images: [
+      ...imagesFor("little-labels-the-brand"),
+      "/brands/little-labels-the-brand/printed-romper.webp",
+    ],
   },
   {
     slug: "little-colette",
@@ -224,7 +234,11 @@ export const brands: Brand[] = [
     websiteUrl: "https://shoplittlecolette.com/",
     orderUrl: "https://www.brandboom.com/LittleColette/a/EE2D9A70B2D",
     logoUrl: logoFor("little-colette"),
-    images: imagesFor("little-colette"),
+    images: [
+      ...imagesFor("little-colette"),
+      "/brands/little-colette/mint-set.webp",
+      "/brands/little-colette/navy-print.webp",
+    ],
   },
   {
     slug: "city-beautiful",
@@ -249,6 +263,7 @@ export const brands: Brand[] = [
     logoUrl: logoFor("troupers"),
     images: [
       ...websiteCardImagesFor("troupers", 2),
+      "/brands/troupers/walking-portrait.webp",
       "/brands/troupers/1.webp",
       "/brands/troupers/3.webp",
     ],
@@ -264,12 +279,12 @@ export const brands: Brand[] = [
     images: [
       ...websiteCardImagesFor("nella-june", 2),
       ...imagesFor("nella-june"),
-      "/brands/nella-june/4.webp",
+      "/brands/nella-june/blue-sweatshirt.webp",
+      "/brands/nella-june/purple-floral.webp",
       "/brands/nella-june/5.webp",
       "/brands/nella-june/6.webp",
       "/brands/nella-june/7.webp",
       "/brands/nella-june/8.webp",
-      "/brands/nella-june/9.webp",
     ],
   },
   {
@@ -318,6 +333,8 @@ export const brands: Brand[] = [
     logoUrl: logoFor("dear-georgie"),
     images: [
       "/brands/dear-georgie/website-card-02.webp",
+      "/brands/dear-georgie/print-detail.webp",
+      "/brands/dear-georgie/green-set.webp",
       "/brands/dear-georgie/website-card-01.webp",
       ...imagesFor("dear-georgie"),
     ],
@@ -428,6 +445,7 @@ export const brands: Brand[] = [
     logoUrl: logoFor("mishmoccs"),
     images: [
       "/brands/mishmoccs/1.webp",
+      "/brands/mishmoccs/blue-skirt-boots.webp",
       "/brands/mishmoccs/2.webp",
       "/brands/mishmoccs/3.webp",
       "/brands/mishmoccs/4.webp",
@@ -442,7 +460,11 @@ export const brands: Brand[] = [
     websiteUrl: "https://zsazsa-lolli.com/",
     orderUrl: "https://www.brandboom.com/app/a/F674D5CC799",
     logoUrl: logoFor("zsazsa-and-lolli"),
-    images: imagesFor("zsazsa-and-lolli"),
+    images: [
+      ...imagesFor("zsazsa-and-lolli"),
+      "/brands/zsazsa-and-lolli/monogram-blankets.webp",
+      "/brands/zsazsa-and-lolli/ruffle-blankets.webp",
+    ],
   },
 ];
 
